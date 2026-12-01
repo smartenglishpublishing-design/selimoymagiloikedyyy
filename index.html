@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selim Oymagil</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="flash"></div>
+
+    <!-- İLK EKRAN -->
+    <main id="first-page" class="page active">
+        <div class="gold-line"></div>
+        <h1 class="welcome-title">
+            SELİM OYMAGİL'İN<br>
+            MEKÂNINA HOŞ GELDİNİZ
+        </h1>
+        <button class="gold-button" onclick="goNext()">İLERİ</button>
+    </main>
+
+    <!-- İKİNCİ EKRAN -->
+    <main id="second-page" class="page">
+        <h1 class="name-title">SELİM OYMAGİL</h1>
+        <p class="click-text">İLERİ</p>
+        <button class="heart-button" onclick="startHeart()">♡</button>
+        <div id="hearts-container"></div>
+    </main>
+
+    <!-- ÜÇÜNCÜ EKRAN -->
+    <main id="third-page" class="page">
+        <button class="home-btn" onclick="goHome()">↶ BAŞA DÖN</button>
+
+        <div class="heart-orbit">
+            <span>♥</span><span>♥</span><span>♥</span><span>♥</span>
+            <span>♥</span><span>♥</span><span>♥</span><span>♥</span>
+        </div>
+
+        <h1 id="loveText" class="love-message"></h1>
+    </main>
+
+    <!-- ARKA PLAN MÜZİĞİ -->
+    <audio id="backgroundMusic" src="music/muzik.mp3" preload="auto" loop></audio>
+
+    <!-- GEÇİCİ MÜZİK TEST ÇALARİ -->
+    <div style="position: fixed; bottom: 15px; left: 15px; z-index: 9999; background: white; padding: 10px; border-radius: 10px;">
+        <p style="color: black; margin: 0 0 5px 0;">Müzik testi</p>
+        <audio controls src="music/muzik.mp3"></audio>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

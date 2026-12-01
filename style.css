@@ -1,0 +1,331 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050505;
+    color: white;
+    font-family: 'Cinzel', serif;
+    overflow: hidden;
+}
+
+.page {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 1s ease, visibility 1s ease;
+    overflow: hidden;
+}
+
+.page.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* İLK EKRAN */
+
+#first-page {
+    background: radial-gradient(ellipse at center, #242016 0%, #090909 65%, #000 100%);
+}
+
+.gold-line {
+    width: 150px;
+    height: 2px;
+    background: #d5ad55;
+    margin-bottom: 35px;
+    box-shadow: 0 0 15px #d5ad55;
+    animation: lineAppear 2s ease both;
+}
+
+.welcome-title {
+    color: #e8c875;
+    text-align: center;
+    font-size: clamp(25px, 5vw, 65px);
+    letter-spacing: 5px;
+    line-height: 1.6;
+    text-shadow: 0 0 25px rgba(218, 174, 78, 0.5);
+    animation: titleAppear 2s ease both;
+}
+
+.gold-button {
+    margin-top: 65px;
+    padding: 16px 55px;
+    background: transparent;
+    color: #e8c875;
+    border: 1px solid #c6a14b;
+    font-family: inherit;
+    font-size: 17px;
+    letter-spacing: 5px;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.gold-button:hover {
+    background: #d4ad58;
+    color: #080808;
+    box-shadow: 0 0 30px #d4ad58;
+    transform: scale(1.08);
+}
+
+/* İKİNCİ EKRAN */
+
+#second-page {
+    background: radial-gradient(ellipse at center, #251b0c, #080706 70%, #000);
+}
+
+.name-title {
+    font-size: clamp(35px, 7vw, 85px);
+    letter-spacing: 8px;
+    color: #e8c875;
+    text-align: center;
+    text-shadow: 0 0 25px #b78c36;
+    animation: titleAppear 2s ease both;
+}
+
+.click-text {
+    color: #c9a44e;
+    letter-spacing: 8px;
+    margin-top: 40px;
+    font-size: 14px;
+}
+
+.heart-button {
+    margin-top: 25px;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 1px solid #d7ad55;
+    background: transparent;
+    color: #e8c875;
+    font-size: 55px;
+    cursor: pointer;
+    transition: 0.4s;
+    z-index: 5;
+}
+
+.heart-button:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 30px #d7ad55;
+}
+
+.heart-button.filled {
+    color: #ff4b91;
+    border-color: #ff4b91;
+    background: rgba(255, 50, 130, 0.12);
+    box-shadow: 0 0 35px #ff4b91;
+}
+
+#hearts-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.flying-heart {
+    position: absolute;
+    bottom: -60px;
+    color: #ff4b91;
+    font-size: 25px;
+    animation: flyHeart 3.5s ease-out forwards;
+    text-shadow: 0 0 15px #ff4b91;
+}
+
+@keyframes flyHeart {
+    0% {
+        transform: translateY(0) scale(0.5) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) scale(1.8) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* BEYAZ IŞIK PATLAMASI */
+
+#flash {
+    position: fixed;
+    inset: 0;
+    background: white;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 100;
+}
+
+#flash.active {
+    animation: flashEffect 1.2s ease;
+}
+
+@keyframes flashEffect {
+    0% { opacity: 0; }
+    40% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* ÜÇÜNCÜ EKRAN */
+
+#third-page {
+    background: radial-gradient(ellipse at center, #3b1027 0%, #180817 55%, #030003 100%);
+}
+
+.home-btn {
+    position: absolute;
+    top: 35px;
+    right: 40px;
+    padding: 12px 22px;
+    border: 1px solid #ff69a8;
+    background: transparent;
+    color: #ff8bbb;
+    font-family: inherit;
+    letter-spacing: 2px;
+    cursor: pointer;
+    z-index: 20;
+    transition: 0.3s;
+}
+
+.home-btn:hover {
+    background: #ff69a8;
+    color: white;
+    box-shadow: 0 0 25px #ff69a8;
+}
+
+.love-message {
+    width: 80%;
+    max-width: 1100px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    text-align: center;
+    font-size: clamp(25px, 5vw, 58px);
+    line-height: 1.7;
+    color: #ff8bbb;
+    text-shadow: 0 0 15px #ff398b, 0 0 35px #ff398b;
+    z-index: 3;
+}
+
+.love-message span {
+    opacity: 0;
+    animation: wordAppear 1s ease forwards;
+    animation-delay: var(--delay);
+}
+
+@keyframes wordAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.8);
+        filter: blur(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+.heart-orbit {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border: 1px solid rgba(255, 105, 168, 0.18);
+    border-radius: 50%;
+    animation: orbitSpin 18s linear infinite;
+}
+
+.heart-orbit span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    color: #ff4b91;
+    font-size: 30px;
+    text-shadow: 0 0 15px #ff4b91;
+}
+
+.heart-orbit span:nth-child(1) { transform: translate(-50%, -50%) rotate(0deg) translateY(-210px); }
+.heart-orbit span:nth-child(2) { transform: translate(-50%, -50%) rotate(45deg) translateY(-210px); }
+.heart-orbit span:nth-child(3) { transform: translate(-50%, -50%) rotate(90deg) translateY(-210px); }
+.heart-orbit span:nth-child(4) { transform: translate(-50%, -50%) rotate(135deg) translateY(-210px); }
+.heart-orbit span:nth-child(5) { transform: translate(-50%, -50%) rotate(180deg) translateY(-210px); }
+.heart-orbit span:nth-child(6) { transform: translate(-50%, -50%) rotate(225deg) translateY(-210px); }
+.heart-orbit span:nth-child(7) { transform: translate(-50%, -50%) rotate(270deg) translateY(-210px); }
+.heart-orbit span:nth-child(8) { transform: translate(-50%, -50%) rotate(315deg) translateY(-210px); }
+
+@keyframes orbitSpin {
+    from { rotate: 0deg; }
+    to { rotate: 360deg; }
+}
+
+@keyframes titleAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+        filter: blur(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes lineAppear {
+    from { opacity: 0; width: 0; }
+    to { opacity: 1; width: 150px; }
+}
+
+@media (max-width: 600px) {
+    .welcome-title {
+        letter-spacing: 2px;
+    }
+
+    .name-title {
+        letter-spacing: 3px;
+    }
+
+    .heart-orbit {
+        width: 280px;
+        height: 280px;
+    }
+
+    .heart-orbit span {
+        font-size: 22px;
+    }
+
+    .heart-orbit span:nth-child(1) { transform: translate(-50%, -50%) rotate(0deg) translateY(-140px); }
+    .heart-orbit span:nth-child(2) { transform: translate(-50%, -50%) rotate(45deg) translateY(-140px); }
+    .heart-orbit span:nth-child(3) { transform: translate(-50%, -50%) rotate(90deg) translateY(-140px); }
+    .heart-orbit span:nth-child(4) { transform: translate(-50%, -50%) rotate(135deg) translateY(-140px); }
+    .heart-orbit span:nth-child(5) { transform: translate(-50%, -50%) rotate(180deg) translateY(-140px); }
+    .heart-orbit span:nth-child(6) { transform: translate(-50%, -50%) rotate(225deg) translateY(-140px); }
+    .heart-orbit span:nth-child(7) { transform: translate(-50%, -50%) rotate(270deg) translateY(-140px); }
+    .heart-orbit span:nth-child(8) { transform: translate(-50%, -50%) rotate(315deg) translateY(-140px); }
+
+    .home-btn {
+        top: 20px;
+        right: 15px;
+        font-size: 11px;
+    }
+
+    .love-message {
+        width: 90%;
+        gap: 8px;
+    }
+}
